@@ -66,7 +66,8 @@ function PaidTickets({ reference }: { reference: string }) {
 
 function Booking() {
   const [cat, setCat] = useState('REGULAR')
-  const [qty, setQty] = useState(1)
+  const [qtyText, setQtyText] = useState('1')
+  const qty = parseInt(qtyText, 10) || 0
   const [f, setF] = useState({ name: '', email: '', email2: '', phone: '' })
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -80,6 +81,7 @@ function Booking() {
     setErr('')
     if (!configured) return setErr('Site not configured yet: add your Supabase URL and anon key to the .env file, then restart.')
     if (f.name.trim().length < 2) return setErr('Enter your full name.')
+    if (qty < 1 || qty > 30) return setErr('Enter how many tickets you want (1 to 30).')
     if (!/^\S+@\S+\.\S+$/.test(f.email)) return setErr('Enter a valid email.')
     if (f.email.trim().toLowerCase() !== f.email2.trim().toLowerCase()) return setErr('The two email addresses do not match. Please check them carefully, because your tickets are sent there.')
     if (!/^[0-9+\s-]{10,16}$/.test(f.phone)) return setErr('Enter a valid phone number.')
@@ -123,8 +125,8 @@ function Booking() {
       <div className="grid grid-cols-2 gap-3">
         <select aria-label="Ticket category" className={inp} value={cat} onChange={e => setCat(e.target.value)}>
           {TICKETS.map(t => <option key={t.id} value={t.id}>{t.name} – {naira(t.price)}</option>)}</select>
-        <input aria-label="Quantity" className={inp} type="number" min={1}  value={qty}
-          onChange={e => setQty(Math.max(1, Math.floor(Number(e.target.value) || 1)))}
+        <input aria-label="Number of tickets" className={inp} inputMode="numeric" placeholder="How many tickets? (1-30)" value={qtyText}
+          onChange={e => setQtyText(e.target.value.replace(/\D/g, '').slice(0, 2))} />
       </div>
       <input className={inp} placeholder="Seller code (optional)" value={seller} maxLength={30} onChange={e => setSeller(e.target.value)} />
       <p className="text-lg">Estimated total: <b className="text-gold">{naira(price * qty)}</b>
@@ -163,7 +165,7 @@ export default function App() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-12 grid gap-4 sm:grid-cols-3 text-center">
-        {[['Date', '25 November 2026'], ['Red carpet', '4:00 PM'], ['Screening', '8:00 PM']].map(([a, b]) =>
+        {[['Date', '6 December 2026'], ['Red carpet', '4:00 PM'], ['Screening', '8:00 PM']].map(([a, b]) =>
           <div key={a} className="rounded-xl border border-lime/20 bg-forest/60 p-5"><p className="text-xs uppercase text-gold">{a}</p><p className="text-xl mt-1">{b}</p></div>)}
         <p className="sm:col-span-3 text-zinc-300">Venue: White House, Federal University Oye-Ekiti, Ekiti State, Nigeria</p>
       </section>
