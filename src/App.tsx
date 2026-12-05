@@ -14,6 +14,29 @@ const FAQ = [
   ['Does each ticket have its own QR?', 'Yes. Every ticket has a unique QR code and can be used once at the entrance.'],
 ]
 
+function Countdown() {
+  const target = new Date('2026-12-06T16:00:00+01:00').getTime()
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
+  const diff = target - now
+  if (diff < -6 * 3600000) return null
+  if (diff <= 0) return <p className="mt-8 text-lg text-gold">The premiere is happening now. Thank you for coming!</p>
+  const d = Math.floor(diff / 86400000)
+  const h = Math.floor((diff % 86400000) / 3600000)
+  const m = Math.floor((diff % 3600000) / 60000)
+  const s = Math.floor((diff % 60000) / 1000)
+  const box = (v: number, l: string) => (
+    <div key={l} className="min-w-[64px] rounded-xl border border-gold/40 bg-forest/70 px-3 py-2 text-center">
+      <p className="font-display text-3xl text-lime">{String(v).padStart(2, '0')}</p>
+      <p className="text-[10px] uppercase tracking-widest text-zinc-400">{l}</p>
+    </div>)
+  return (
+    <div className="mt-8">
+      <p className="mb-2 text-xs uppercase tracking-[.3em] text-gold">Red carpet starts in</p>
+      <div className="flex gap-3">{box(d, 'Days')}{box(h, 'Hours')}{box(m, 'Minutes')}{box(s, 'Seconds')}</div>
+    </div>)
+}
+
 function PaidTickets({ reference }: { reference: string }) {
   const [res, setRes] = useState<any>(null)
   const [gaveUp, setGaveUp] = useState(false)
@@ -146,6 +169,7 @@ export default function App() {
           <h1 className="mt-3"><img src="/images/logo.png" alt="A Better Place" className="w-full max-w-md" /></h1>
           <p className="mt-5 text-lg text-zinc-300">A magical-realist romance about trauma, courage, safety, survival, and love. Charles, a poor student in 2025, falls into a sacred tree and meets Atirola, a student from 1996.</p>
           <a href="#tickets" className="mt-8 inline-block rounded-full bg-lime px-8 py-4 font-bold text-ink">Get Your Tickets</a>
+          <Countdown />
         </div>
         <img src="/images/poster.jpg" alt="A Better Place movie poster" className="aspect-[4/5] w-full rounded-2xl border border-gold/40 bg-forest object-cover" />
       </section>
