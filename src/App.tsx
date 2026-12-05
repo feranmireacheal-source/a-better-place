@@ -165,3 +165,58 @@ function Countdown() {
       <button disabled={busy} className="w-full rounded-lg bg-lime px-6 py-4 font-bold text-ink disabled:opacity-50">{busy ? 'Please wait…' : 'Book and pay'}</button>
     </form>)
 }
+export default function App() {
+  return (
+    <main>
+      {!configured && <div role="alert" className="bg-gold/20 px-6 py-3 text-center text-sm text-gold">Setup needed: open the .env file and add your Supabase URL and anon key, then restart npm run dev. Booking is disabled until then.</div>}
+      <section className="relative mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2 md:items-center rise">
+        <div>
+          <p className="tracking-[.3em] text-gold text-sm uppercase">The Brain Original presents</p>
+          <h1 className="mt-3"><img src="/images/logo.png" alt="A Better Place" className="w-full max-w-md" /></h1>
+          <p className="mt-5 text-lg text-zinc-300">A magical-realist romance about trauma, courage, safety, survival, and love. Charles, a poor student in 2025, falls into a sacred tree and meets Atirola, a student from 1996.</p>
+          <a href="#tickets" className="mt-8 inline-block rounded-full bg-lime px-8 py-4 font-bold text-ink">Get Your Tickets</a>
+          <Countdown />
+        </div>
+        <img src="/images/poster.jpg" alt="A Better Place movie poster" className="aspect-[4/5] w-full rounded-2xl border border-gold/40 bg-forest object-cover" />
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 py-12">
+        <h2 className="font-display text-3xl text-gold mb-6">Watch the Trailer</h2>
+        <div className="aspect-video w-full overflow-hidden rounded-2xl border border-gold/30 bg-black">
+          <iframe className="h-full w-full" src="https://www.youtube-nocookie.com/embed/kdCJEfpfNgs" title="A Better Place trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 py-12">
+        <h2 className="font-display text-3xl text-gold mb-4">The Story</h2>
+        <p>Charles, a poor University of Ibadan student in 2025, escapes bullies by falling into a sacred tree. Inside, he discovers a hidden sanctuary and meets Atirola, a student from 1996 who fled an attempted assault. Seven other survivors from Africa shelter there.</p>
+        <p className="mt-4">Together, they uncover the tree's secrets and discover that it is Iyawo, a woman forced into marriage who surrendered her humanity to protect helpless people.</p>
+        <p className="mt-4">The survivors must decide whether to return to their original worlds or remain in the sanctuary forever. Charles and Atirola have fallen in love, but leaving means losing one another across 29 years.</p>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 py-12 grid gap-4 sm:grid-cols-3 text-center">
+        {[['Date', '6 December 2026'], ['Red carpet', '4:00 PM'], ['Screening', '8:00 PM']].map(([a, b]) =>
+          <div key={a} className="rounded-xl border border-lime/20 bg-forest/60 p-5"><p className="text-xs uppercase text-gold">{a}</p><p className="text-xl mt-1">{b}</p></div>)}
+        <p className="sm:col-span-3 text-zinc-300">Venue: White House, Federal University Oye-Ekiti, Ekiti State, Nigeria</p>
+      </section>
+
+      <section id="tickets" className="mx-auto max-w-5xl px-6 py-12">
+        <h2 className="font-display text-3xl text-gold mb-6">Tickets</h2>
+        <div className="grid gap-4 sm:grid-cols-3 mb-10">
+          {TICKETS.map(t => <div key={t.id} className="rounded-2xl border border-gold/30 bg-forest/70 p-6 text-center">
+            <p className="text-lime text-xl font-display">{t.name}</p><p className="text-3xl my-2">{naira(t.price)}</p><p className="text-sm text-zinc-400">{t.note}</p></div>)}
+        </div>
+        <div className="max-w-xl mx-auto"><Booking /></div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 py-12">
+        <h2 className="font-display text-3xl text-gold mb-4">FAQ</h2>
+        {FAQ.map(([q, a]) => <details key={q} className="border-b border-lime/20 py-3"><summary className="cursor-pointer">{q}</summary><p className="mt-2 text-zinc-400">{a}</p></details>)}
+        <a className="mt-6 inline-block rounded-full border border-lime px-6 py-3 text-lime" href={wa('Hello, I need help with A Better Place tickets.')}>Chat on WhatsApp</a>
+      </section>
+
+      <footer className="border-t border-lime/10 py-8 text-center text-sm text-zinc-500">
+        A ThebrainOriginal Films production · Written by Blessing Toria · Story by Oparinde Caleb
+      </footer>
+    </main>)
+}
